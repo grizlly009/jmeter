@@ -6,7 +6,8 @@ services:
      - "8086:8086"
      - 25826:25826/udp
     networks:
-     - grafana-influxdb-network
+    #  - grafana-influxdb-network
+     - shared-net
     volumes:
      - ./influxdb/influx_init.iql:/docker-entrypoint-initdb.d/influx_init.iql
      - ./influxdb/types.db:/usr/share/collectd/types.db:ro
@@ -20,14 +21,20 @@ services:
     volumes:
       - ./grafana/provisioning/:/etc/grafana/provisioning/
     ports:
-      - "3000:3000"
+      - "2900:3000"
     env_file:
       - 'grafana.env'
     links:
       - influxdb
     networks:
-      - grafana-influxdb-network
+      - shared-net
+      # - grafana-influxdb-network
+
+# networks:
+#   grafana-influxdb-network:
+#     driver: bridge
+
 
 networks:
-  grafana-influxdb-network:
-    driver: bridge
+  shared-net:
+    external: true
